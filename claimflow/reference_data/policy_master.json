@@ -1,0 +1,26 @@
+{
+  "_meta": {
+    "artifact": "policy_master",
+    "used_by": "Stage 4 — Validate (policy exists & in-force on loss/event date)",
+    "status": "SYNTHETIC DRAFT — not real data. Placeholder until the core-system policy API is confirmed (PLAN.md §9 item 5) and DPO clearance is in place (PLAN.md §7).",
+    "product_scope": "multi-line: motor_own_damage, health, property, life",
+    "date_format": "YYYY-MM-DD",
+    "schema_note": "Common core fields on every row (policy_number, product, policyholder_name, period_start/end, status). Line-specific identifiers appear only where relevant (e.g. vehicle_registration_number for motor, insured_address for property, life_assured_name for life).",
+    "notes": "MOT-99887 is kept consistent with the demo email in main.py. Rows also exercise failure paths: expired, cancelled."
+  },
+  "policies": [
+    {"policy_number": "MOT-99887", "product": "motor_own_damage", "insurer": "Acme General Insurance", "policyholder_name": "Rahul Sharma", "period_start": "2026-01-01", "period_end": "2026-12-31", "status": "in_force", "vehicle_registration_number": "KA01AB1234", "make": "Maruti Suzuki", "model": "Swift", "year_of_manufacture": 2021},
+    {"policy_number": "MOT-10023", "product": "motor_own_damage", "insurer": "Acme General Insurance", "policyholder_name": "Priya Nair", "period_start": "2025-09-15", "period_end": "2026-09-14", "status": "in_force", "vehicle_registration_number": "MH12CD4567", "make": "Hyundai", "model": "i20", "year_of_manufacture": 2019},
+    {"policy_number": "MOT-55510", "product": "motor_own_damage", "insurer": "Acme General Insurance", "policyholder_name": "Anand Kumar", "period_start": "2024-12-01", "period_end": "2025-11-30", "status": "expired", "vehicle_registration_number": "TN10XY9999", "make": "Tata", "model": "Nexon", "year_of_manufacture": 2020},
+    {"policy_number": "MOT-77341", "product": "motor_own_damage", "insurer": "Acme General Insurance", "policyholder_name": "Sana Sheikh", "period_start": "2026-02-01", "period_end": "2027-01-31", "status": "cancelled", "vehicle_registration_number": "KA05GH2020", "make": "Honda", "model": "City", "year_of_manufacture": 2022},
+
+    {"policy_number": "HLT-40012", "product": "health", "insurer": "Acme Health Insurance", "policyholder_name": "Meera Iyer", "period_start": "2026-04-01", "period_end": "2027-03-31", "status": "in_force", "sum_insured": 500000, "covered_members": ["Meera Iyer", "Arjun Iyer"]},
+    {"policy_number": "HLT-40077", "product": "health", "insurer": "Acme Health Insurance", "policyholder_name": "Rohit Verma", "period_start": "2025-06-01", "period_end": "2026-05-31", "status": "in_force", "sum_insured": 1000000, "covered_members": ["Rohit Verma"]},
+
+    {"policy_number": "PRP-30055", "product": "property", "insurer": "Acme General Insurance", "policyholder_name": "Lakshmi Menon", "period_start": "2026-01-15", "period_end": "2027-01-14", "status": "in_force", "insured_address": "12 MG Road, Bengaluru 560001", "sum_insured": 4000000},
+    {"policy_number": "PRP-30099", "product": "property", "insurer": "Acme General Insurance", "policyholder_name": "David Fernandes", "period_start": "2025-03-01", "period_end": "2026-02-28", "status": "expired", "insured_address": "7 Marine Drive, Mumbai 400020", "sum_insured": 8000000},
+
+    {"policy_number": "LIF-20031", "product": "life", "insurer": "Acme Life Insurance", "policyholder_name": "Suresh Pillai", "period_start": "2015-07-01", "period_end": "2035-06-30", "status": "in_force", "life_assured_name": "Suresh Pillai", "nominee_name": "Latha Pillai", "sum_assured": 5000000},
+    {"policy_number": "LIF-20088", "product": "life", "insurer": "Acme Life Insurance", "policyholder_name": "Neha Gupta", "period_start": "2010-01-01", "period_end": "2026-01-01", "status": "in_force", "life_assured_name": "Neha Gupta", "nominee_name": "Amit Gupta", "sum_assured": 2500000}
+  ]
+}

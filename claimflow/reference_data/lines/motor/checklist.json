@@ -1,0 +1,41 @@
+{
+  "_meta": {
+    "artifact": "document_checklist",
+    "line_of_business": "motor",
+    "claim_type": "motor_own_damage",
+    "version": "draft-1",
+    "used_by": "Stage 5 — Completeness (diff received documents against this checklist)",
+    "status": "DRAFT — pending correction by the two design-partner officers (PLAN.md §5). Do not treat as final.",
+    "requirement_levels": {
+      "required": "Needed for a usable claim record; absence => request from claimant.",
+      "conditional": "Required only when its 'condition' holds (evaluated by Stage 5 against extracted fields).",
+      "required_before_settlement": "Not needed at intake; tracked so it is not forgotten later.",
+      "optional": "Helpful but never blocks."
+    },
+    "condition_fields_note": "Conditions reference MotorOwnDamageClaim fields (claimflow/lines/motor.py; docs/extraction_schema.md §3)."
+  },
+  "documents": [
+    {"id": "claim_form", "name": "Signed claim form", "requirement": "required"},
+    {"id": "policy_copy", "name": "Insurance policy copy or policy number", "requirement": "required"},
+    {"id": "rc_book", "name": "Vehicle Registration Certificate (RC book)", "requirement": "required"},
+    {"id": "driving_licence", "name": "Driving licence of the driver at time of loss", "requirement": "required"},
+    {"id": "repair_estimate", "name": "Repair estimate from a garage", "requirement": "required"},
+    {"id": "damage_photos", "name": "Photographs of the vehicle damage", "requirement": "required"},
+    {"id": "kyc_id", "name": "Claimant KYC / identity proof", "requirement": "required"},
+
+    {"id": "fir", "name": "FIR / police report", "requirement": "conditional", "condition": {"any": [{"field": "third_party_involved", "op": "eq", "value": true}, {"field": "cause_of_loss", "op": "in", "value": ["theft_partial", "vandalism"]}]}},
+    {"id": "fire_brigade_report", "name": "Fire brigade report", "requirement": "conditional", "condition": {"field": "cause_of_loss", "op": "eq", "value": "fire"}},
+    {"id": "spot_survey_consent", "name": "Consent for spot survey", "requirement": "conditional", "condition": {"field": "vehicle_drivable", "op": "eq", "value": false}},
+
+    {"id": "final_repair_invoice", "name": "Final repair invoice (post-repair)", "requirement": "required_before_settlement"},
+    {"id": "satisfaction_voucher", "name": "Signed satisfaction / discharge voucher", "requirement": "required_before_settlement"},
+
+    {"id": "prev_insurance", "name": "Previous year's policy (for NCB continuity)", "requirement": "optional"},
+    {"id": "bank_details", "name": "Bank account details for reimbursement", "requirement": "optional"}
+  ],
+  "open_questions_for_officers": [
+    "Is KYC always required at intake, or only above a claim-value threshold?",
+    "Should an FIR be required for all third-party cases, or only where bodily injury is alleged?",
+    "Confirm which documents block acknowledgement vs. can be collected during assessment."
+  ]
+}

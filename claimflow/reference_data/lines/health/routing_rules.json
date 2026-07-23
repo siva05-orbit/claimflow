@@ -1,0 +1,35 @@
+{
+  "_meta": {
+    "artifact": "routing_rules",
+    "line_of_business": "health",
+    "used_by": "Stage 6 — Route + Acknowledge",
+    "status": "FIRST-PASS DRAFT — placeholder departments/thresholds.",
+    "evaluation": "Top-to-bottom, FIRST MATCH WINS. Structured JSON conditions (never eval'd).",
+    "facts": "Conditions read claim field values plus possible_duplicate / fraud_flag.",
+    "currency": "INR"
+  },
+  "cost_field": "total_billed_amount",
+  "severity_tiers": [
+    {"tier": "low", "max_cost": 100000},
+    {"tier": "medium", "max_cost": 500000},
+    {"tier": "high", "max_cost": null}
+  ],
+  "severity_when_cost_unknown": "medium",
+  "departments": [
+    {"id": "health_cashless_desk", "name": "Health — Cashless desk"},
+    {"id": "health_reimbursement_desk", "name": "Health — Reimbursement desk"},
+    {"id": "health_high_value_desk", "name": "Health — High-value desk"},
+    {"id": "special_investigation", "name": "Special Investigation Unit (SIU)"}
+  ],
+  "rules": [
+    {"condition": {"any": [
+      {"field": "possible_duplicate", "op": "eq", "value": true},
+      {"field": "fraud_flag", "op": "eq", "value": true}
+    ]}, "department": "special_investigation", "severity": "high"},
+    {"condition": {"field": "total_billed_amount", "op": "gt", "value": 500000},
+     "department": "health_high_value_desk", "severity": "high"},
+    {"condition": {"field": "claim_type", "op": "eq", "value": "cashless"},
+     "department": "health_cashless_desk", "severity": "by_cost"},
+    {"default": true, "department": "health_reimbursement_desk", "severity": "by_cost"}
+  ]
+}

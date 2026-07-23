@@ -1,0 +1,45 @@
+{
+  "_meta": {
+    "artifact": "routing_rules",
+    "line_of_business": "motor",
+    "used_by": "Stage 6 — Route + Acknowledge (assign department + severity tier by rule)",
+    "status": "DRAFT — department names and thresholds are placeholders for officer/ops confirmation.",
+    "evaluation": "Rules are evaluated top-to-bottom, FIRST MATCH WINS. The last rule is an unconditional default. Conditions are structured JSON evaluated by the shared safe evaluator (claimflow/rules/conditions.py) — never eval'd.",
+    "principle": "Deterministic routing only. Nothing here approves, prices, or reserves a claim (PLAN.md §1); output is a staging assignment for a human.",
+    "facts": "Conditions read claim field values plus derived flags: possible_duplicate (Stage 4 finding) and fraud_flag (wired hook, always false in v1).",
+    "currency": "INR"
+  },
+  "cost_field": "estimated_repair_cost",
+  "severity_tiers": [
+    {"tier": "low", "max_cost": 50000},
+    {"tier": "medium", "max_cost": 200000},
+    {"tier": "high", "max_cost": null, "note": "null ceiling = no upper bound"}
+  ],
+  "severity_when_cost_unknown": "medium",
+  "departments": [
+    {"id": "motor_od_general", "name": "Motor OD — General queue"},
+    {"id": "major_loss_desk", "name": "Motor OD — Major loss desk"},
+    {"id": "third_party_desk", "name": "Motor — Third-party desk"},
+    {"id": "theft_total_loss_desk", "name": "Motor — Theft / total loss desk"},
+    {"id": "special_investigation", "name": "Special Investigation Unit (SIU)"}
+  ],
+  "rules": [
+    {"condition": {"any": [
+      {"field": "possible_duplicate", "op": "eq", "value": true},
+      {"field": "fraud_flag", "op": "eq", "value": true}
+    ]}, "department": "special_investigation", "severity": "high"},
+    {"condition": {"any": [
+      {"field": "cause_of_loss", "op": "eq", "value": "theft_partial"},
+      {"field": "vehicle_drivable", "op": "eq", "value": false}
+    ]}, "department": "theft_total_loss_desk", "severity": "high"},
+    {"condition": {"field": "third_party_involved", "op": "eq", "value": true},
+     "department": "third_party_desk", "severity": "by_cost"},
+    {"condition": {"field": "estimated_repair_cost", "op": "gt", "value": 200000},
+     "department": "major_loss_desk", "severity": "high"},
+    {"default": true, "department": "motor_od_general", "severity": "by_cost"}
+  ],
+  "notes": {
+    "by_cost": "Severity derived from severity_tiers using the cost_field; falls back to severity_when_cost_unknown when that field is missing.",
+    "low_confidence_classification": "If Stage 2 intent/LOB confidence is low, routing still assigns a department but the officer task is marked uncertain (PLAN.md Stage 2/6)."
+  }
+}

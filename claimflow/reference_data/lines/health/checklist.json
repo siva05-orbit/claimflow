@@ -1,0 +1,27 @@
+{
+  "_meta": {
+    "artifact": "document_checklist",
+    "line_of_business": "health",
+    "version": "draft-0",
+    "used_by": "Stage 5 — Completeness",
+    "status": "FIRST-PASS DRAFT — health is sensitive personal data; this list is a placeholder to be corrected with officers and cleared with the DPO before use.",
+    "condition_fields_note": "Conditions reference HealthClaim fields (claimflow/lines/health.py)."
+  },
+  "documents": [
+    {"id": "claim_form", "name": "Signed health claim form", "requirement": "required"},
+    {"id": "policy_copy", "name": "Health policy copy or policy number", "requirement": "required"},
+    {"id": "patient_id", "name": "Patient KYC / identity proof", "requirement": "required"},
+    {"id": "discharge_summary", "name": "Hospital discharge summary", "requirement": "required"},
+    {"id": "final_hospital_bill", "name": "Final itemised hospital bill", "requirement": "required"},
+    {"id": "payment_receipts", "name": "Payment receipts", "requirement": "conditional", "condition": "claim_type == reimbursement"},
+    {"id": "prescriptions", "name": "Prescriptions and pharmacy bills", "requirement": "conditional", "condition": "claim_type == reimbursement"},
+    {"id": "diagnostic_reports", "name": "Investigation / diagnostic reports", "requirement": "required"},
+    {"id": "preauth_form", "name": "Pre-authorisation form", "requirement": "conditional", "condition": "claim_type == cashless"},
+    {"id": "mlc_fir", "name": "MLC / FIR", "requirement": "conditional", "condition": "accident or medico-legal case"},
+    {"id": "bank_details", "name": "Bank account details for reimbursement", "requirement": "conditional", "condition": "claim_type == reimbursement"}
+  ],
+  "open_questions_for_officers": [
+    "Confirm required set for cashless vs reimbursement paths.",
+    "Which documents contain sensitive data needing extra access control (DPO)?"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "_meta": {
+    "artifact": "document_checklist",
+    "line_of_business": "life",
+    "version": "draft-0",
+    "used_by": "Stage 5 — Completeness",
+    "status": "FIRST-PASS DRAFT — placeholder. Death-claim intake differs materially from motor; confirm the email-intake shape with officers.",
+    "condition_fields_note": "Conditions reference LifeClaim fields (claimflow/lines/life.py)."
+  },
+  "documents": [
+    {"id": "claim_form", "name": "Signed claimant statement / claim form", "requirement": "required"},
+    {"id": "policy_document", "name": "Original policy document", "requirement": "required"},
+    {"id": "claimant_id", "name": "Claimant (nominee) KYC / identity proof", "requirement": "required"},
+    {"id": "death_certificate", "name": "Death certificate", "requirement": "conditional", "condition": "event_type == death"},
+    {"id": "medical_cause_certificate", "name": "Medical certificate of cause of death", "requirement": "conditional", "condition": "event_type == death"},
+    {"id": "fir_postmortem", "name": "FIR + post-mortem report", "requirement": "conditional", "condition": "unnatural or accidental death"},
+    {"id": "nominee_bank_details", "name": "Nominee bank account details", "requirement": "required"},
+    {"id": "maturity_discharge_form", "name": "Maturity discharge form", "requirement": "conditional", "condition": "event_type == maturity"},
+    {"id": "medical_records", "name": "Hospital / medical records", "requirement": "conditional", "condition": "event_type in [critical_illness_rider, disability_rider]"}
+  ],
+  "open_questions_for_officers": [
+    "Confirm which life events actually arrive via the claims mailbox vs other channels.",
+    "Early-claim (within N years) additional-scrutiny document set."
+  ]
+}

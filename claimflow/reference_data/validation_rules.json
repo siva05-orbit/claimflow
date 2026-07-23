@@ -1,0 +1,42 @@
+{
+  "_meta": {
+    "artifact": "validation_rules",
+    "used_by": "Stage 4 — Validate (date sanity, in-force, duplicate detection)",
+    "status": "DRAFT — officers/compliance to confirm the reporting window and grace rules.",
+    "principle": "Stage 4 is deterministic code, never model inference (PLAN.md §3 rule 3).",
+    "scope": "SHARED across all lines. The duplicate-detection KEY is per-line and lives on each LineProfile.duplicate_key (claimflow/lines/*.py), not here."
+  },
+  "in_force": {
+    "policy_must_exist": true,
+    "policy_must_be_active_on_event_date": true,
+    "accepted_active_statuses": ["in_force"],
+    "event_date_note": "'event date' = loss_date for motor/property, admission_date for health, event_date for life."
+  },
+  "date_sanity": {
+    "event_date_not_in_future": true,
+    "event_date_not_before_policy_start": true,
+    "reporting_window_days": 30,
+    "reporting_window_note": "Event must be reported within N days; over the window is flagged (not auto-rejected — a human decides). Life death claims may need a longer window — confirm per line."
+  },
+  "duplicate_detection": {
+    "key_source": "LineProfile.duplicate_key (per line)",
+    "action_on_match": "flag_possible_duplicate",
+    "note": "Same duplicate-key already claimed => flag for officer, do not auto-close. Motor key = policy+loss_date+vehicle; health = policy+admission_date+patient; property = policy+loss_date+risk_address; life = policy+event_type+life_assured."
+  },
+  "out_of_scope_v1": {
+    "sum_insured_or_limit_checks": "Deferred (PLAN.md Stage 4). Revisit once in-force/date/duplicate are solid."
+  },
+  "severity_of_findings": {
+    "policy_number_missing": "block",
+    "policy_not_found": "block",
+    "policy_not_active": "block",
+    "policy_not_in_force_on_event_date": "block",
+    "insured_item_mismatch": "flag",
+    "event_date_missing": "flag",
+    "event_date_in_future": "block",
+    "event_date_before_policy_start": "block",
+    "outside_reporting_window": "flag",
+    "possible_duplicate": "flag",
+    "note": "'insured_item_mismatch' = vehicle (motor) / member (health) / address (property) / life-assured (life) not matching the policy. 'block' findings stop auto-progression and require officer resolution; 'flag' findings surface for attention. Nothing here approves or rejects a claim (PLAN.md §1)."
+  }
+}

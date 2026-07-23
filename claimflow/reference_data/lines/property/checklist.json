@@ -1,0 +1,26 @@
+{
+  "_meta": {
+    "artifact": "document_checklist",
+    "line_of_business": "property",
+    "version": "draft-0",
+    "used_by": "Stage 5 — Completeness",
+    "status": "FIRST-PASS DRAFT — placeholder, pending officer correction.",
+    "condition_fields_note": "Conditions reference PropertyClaim fields (claimflow/lines/property.py)."
+  },
+  "documents": [
+    {"id": "claim_form", "name": "Signed property claim form", "requirement": "required"},
+    {"id": "policy_copy", "name": "Property policy copy or policy number", "requirement": "required"},
+    {"id": "ownership_proof", "name": "Proof of ownership / interest in the property", "requirement": "required"},
+    {"id": "damage_photos", "name": "Photographs of the damage", "requirement": "required"},
+    {"id": "repair_estimate", "name": "Repair / replacement estimate", "requirement": "required"},
+    {"id": "fir", "name": "FIR / police report", "requirement": "conditional", "condition": "peril == burglary"},
+    {"id": "fire_brigade_report", "name": "Fire brigade report", "requirement": "conditional", "condition": "peril == fire"},
+    {"id": "met_report", "name": "Meteorological report", "requirement": "conditional", "condition": "peril in [flood, storm, earthquake]"},
+    {"id": "damaged_items_list", "name": "List of damaged items with values", "requirement": "required"},
+    {"id": "bank_details", "name": "Bank account details for reimbursement", "requirement": "optional"}
+  ],
+  "open_questions_for_officers": [
+    "Distinguish structure vs contents document requirements.",
+    "Threshold above which an independent surveyor report is mandatory."
+  ]
+}
